@@ -3,10 +3,10 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "validate": "node scripts/validate-skills.mjs",
-    "build:index": "node scripts/build-index.mjs",
-    "check": "npm run validate && node scripts/build-index.mjs --check",
-    "zips": "node scripts/package-zips.mjs"
+    "validate": "bun scripts/validate-skills.mjs",
+    "build:index": "bun scripts/build-index.mjs",
+    "check": "bun run validate && bun scripts/build-index.mjs --check",
+    "zips": "bun scripts/package-zips.mjs"
   },
   "devDependencies": {
     "yaml": "^2.6.0"

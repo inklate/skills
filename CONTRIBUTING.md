@@ -15,4 +15,4 @@ Every skill here requires the Inklate MCP connection and must:
 
 ## Workflow
 
-Frontmatter contract and body shape are validated by `npm run validate`; regenerate the committed artifacts with `npm run build:index` after any skill change. Test end-to-end against a staging workspace before opening a PR.
+Frontmatter contract and body shape are validated by `bun run validate`; regenerate the committed artifacts with `bun run build:index` after any skill change. Test end-to-end against a staging workspace before opening a PR.

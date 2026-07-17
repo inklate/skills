@@ -4,10 +4,10 @@ This is `inklate/skills`: Inklate-native execution skills that require the Inkla
 
 ## Commands
 
-- `npm run validate` — frontmatter schema, description rules, MCP tool-name lint, pairing + cross-repo collision checks, relative-link check.
-- `npm run build:index` — regenerate `skills-index.json` and the README skill table (between the `SKILLS:START/END` markers). Commit both.
-- `npm run check` — validate + drift-check (what CI runs).
-- `npm run zips` — package per-skill zips into `dist/zips/`.
+- `bun run validate` — frontmatter schema, description rules, MCP tool-name lint, pairing + cross-repo collision checks, relative-link check.
+- `bun run build:index` — regenerate `skills-index.json` and the README skill table (between the `SKILLS:START/END` markers). Commit both.
+- `bun run check` — validate + drift-check (what CI runs).
+- `bun run zips` — package per-skill zips into `dist/zips/`.
 
 ## Rules that gate every change
 
@@ -18,4 +18,4 @@ This is `inklate/skills`: Inklate-native execution skills that require the Inkla
 5. **Names must not collide** with `inklate/social-skills` (both repos install into one skills directory).
 6. Skills speak the product vocabulary and are product documentation in executable form — precision over marketing tone.
 
-After editing any skill, run `npm run check` before committing; `skills-index.json` and the README table are build artifacts that must stay in sync (CI fails on drift).
+After editing any skill, run `bun run check` before committing; `skills-index.json` and the README table are build artifacts that must stay in sync (CI fails on drift).
