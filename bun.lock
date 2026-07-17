@@ -3,7 +3,7 @@
   "configVersion": 1,
   "workspaces": {
     "": {
-      "name": "@inklate/skills-repo",
+      "name": "@inklate/skills",
       "devDependencies": {
         "yaml": "^2.6.0",
       },
