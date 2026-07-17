@@ -1,0 +1,26 @@
+{
+  "name": "inklate",
+  "owner": {
+    "name": "Inklate",
+    "url": "https://github.com/inklate"
+  },
+  "plugins": [
+    {
+      "name": "inklate-skills",
+      "source": "./",
+      "description": "Skills that let your agent ship: publish, schedule, preflight, reply, and measure through Inklate. Requires an Inklate account and the Inklate MCP connection.",
+      "version": "1.0.0",
+      "author": { "name": "Inklate" },
+      "homepage": "https://github.com/inklate/skills",
+      "license": "MIT",
+      "keywords": [
+        "social-media",
+        "publishing",
+        "scheduling",
+        "mcp",
+        "inklate",
+        "skills"
+      ]
+    }
+  ]
+}

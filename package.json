@@ -1,0 +1,14 @@
+{
+  "name": "@inklate/skills-repo",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "validate": "node scripts/validate-skills.mjs",
+    "build:index": "node scripts/build-index.mjs",
+    "check": "npm run validate && node scripts/build-index.mjs --check",
+    "zips": "node scripts/package-zips.mjs"
+  },
+  "devDependencies": {
+    "yaml": "^2.6.0"
+  }
+}
