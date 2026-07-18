@@ -10,12 +10,21 @@ description: >
   Requires the Inklate MCP connection. Reads
   social-context.md when present for cadence and voice. The receipt is the week as a
   table of real scheduled times and post IDs, verified against the queue.
+license: MIT
 metadata:
-  version: 1.0.0
-  topics: [planning, publishing]
+  version: 0.0.1
+  topics:
+    - planning
+    - publishing
   examplePrompt: "Schedule this two-week content plan across my channels"
-  pairsWith: [content-calendar, repurpose]
-  mcpTools: [preflight_post, schedule_placements, list_posts, get_job_status]
+  pairsWith:
+    - content-calendar
+    - repurpose
+  mcpTools:
+    - preflight_post
+    - schedule_placements
+    - list_posts
+    - get_job_status
 ---
 
 Take a content plan off the page and onto the real calendar: every row becomes a validated post with a confirmed scheduled time on a real channel.

@@ -3,7 +3,6 @@ name: CI
 on:
   push:
     branches: [main]
-    tags: ["v*"]
   pull_request:
 
 env:
@@ -17,30 +16,27 @@ jobs:
       - uses: oven-sh/setup-bun@v2
         with:
           bun-version: ${{ env.BUN_VERSION }}
-      - run: bun install --frozen-lockfile
-      # Validation includes the purity/tool lints and the cross-repo
-      # name-collision check (skipped with a warning while the sibling
-      # repo's index is unreachable).
-      - run: bun run validate
-      # The committed index + README table must match a fresh build.
-      - run: bun scripts/build-index.mjs --check
 
-  release-zips:
-    if: startsWith(github.ref, 'refs/tags/v')
-    needs: check
-    runs-on: ubuntu-latest
-    permissions:
-      contents: write
-    steps:
-      - uses: actions/checkout@v5
-      - uses: oven-sh/setup-bun@v2
-        with:
-          bun-version: ${{ env.BUN_VERSION }}
+      # uv powers the canonical skills-ref cross-check below (run via uvx).
+      - uses: astral-sh/setup-uv@v8.3.2
       - run: bun install --frozen-lockfile
-      - run: bun run zips
-      - uses: softprops/action-gh-release@v2
-        with:
-          files: dist/zips/*.zip
+
+      # Frontmatter schema + agentskills.io hard limits, description rules,
+      # purity lint across every bundled file, the cross-repo name-collision
+      # check (skipped with a warning while the sibling index is unreachable),
+      # relative-link resolution, and the eval-shape lint.
+      - run: bun run validate
+      - run: bun run format:check
+
+      # Canonical agentskills.io cross-check (skills-ref via uvx). Soft gate:
+      # it is a demonstration-grade upstream tool, so a hiccup won't red the
+      # build — bun run validate is the production gate.
+      - run: bun run validate:spec
+        continue-on-error: true
+
+      # The committed index, README table, and .claude-plugin/ manifests must
+      # match a fresh build.
+      - run: bun scripts/build-index.mjs --check
 
   # Rebuild the inklate.com skills directory when skills change on main.
   # No-ops until the SITE_DISPATCH_TOKEN secret (PAT with repo dispatch

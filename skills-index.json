@@ -1,12 +1,12 @@
 {
-  "generatedAt": "2026-07-17T23:42:11+05:30",
+  "generatedAt": "2026-07-17T23:46:41+05:30",
   "repo": "inklate/skills",
   "skills": [
     {
       "slug": "analytics-review",
       "name": "analytics-review",
       "description": "Run a weekly retro on real numbers: pull the period's posts and their actual metrics from connected channels, say honestly what worked and what didn't, and turn it into three concrete content moves for next week. Covers LinkedIn, X (Twitter), Instagram, and Facebook — each platform reports different metrics, and gaps are shown as gaps. Use when the user says \"review my week\", \"what worked this week\", \"analytics retro\", or asks \"how did my posts do\". Requires the Inklate MCP connection. Reads social-context.md when present so recommendations tie back to the user's pillars and goals rather than generic growth advice.",
-      "version": "1.0.0",
+      "version": "0.0.1",
       "topics": [
         "analytics",
         "planning"
@@ -28,7 +28,7 @@
       "slug": "inbox",
       "name": "inbox",
       "description": "Work the real social inbox: pull actual comments, mentions, and DMs from connected channels, triage them into buckets (question, praise, objection, lead, spam), and draft on-voice replies ready to paste. Covers LinkedIn, X (Twitter), Instagram, and Facebook. Use when the user says \"work my inbox\", \"check my mentions\", \"any comments to answer\", or \"triage my DMs\". Requires the Inklate MCP connection. Reads social-context.md when present so drafted replies match the user's voice and red lines. Leads get flagged prominently — the inbox is where revenue hides. Replies are drafted for the user to send, never sent on their behalf.",
-      "version": "1.0.0",
+      "version": "0.0.1",
       "topics": [
         "engagement"
       ],
@@ -47,7 +47,7 @@
       "slug": "inklate-setup",
       "name": "inklate-setup",
       "description": "Connect the agent to a real Inklate workspace and prove the connection works end to end. Verifies the MCP link, lists every connected channel across LinkedIn, X (Twitter), Instagram, and Facebook, and fetches the live capability rules for each one. Use when the user says \"set up Inklate\", \"connect Inklate\", \"verify my Inklate connection\", or asks \"which channels do I have\". Requires the Inklate MCP connection — this skill is the smoke test that every other Inklate skill assumes has already passed. Reads social-context.md when present and offers to pre-fill its Platforms section from the channels that are actually connected. Run this first, once per workspace.",
-      "version": "1.0.0",
+      "version": "0.0.1",
       "topics": [
         "foundation"
       ],
@@ -67,7 +67,7 @@
       "slug": "preflight",
       "name": "preflight",
       "description": "Run Inklate's real per-channel validation on a draft or post — the same checks that gate actual publishing, not a generic lint. Fetches each channel's live rules, runs the preflight, explains every violation in plain language, applies the auto-fixes with a before/after, and re-runs until green. Covers LinkedIn, X (Twitter), Instagram, and Facebook. Use when the user says \"preflight this\", \"will this pass\", \"validate against my channels\", or \"fix this post for Instagram\". Requires the Inklate MCP connection. Reads social-context.md when present so fixes stay on-voice. Ends with a per-channel verdict table — green, fixed-then-green, or blocked with the reason.",
-      "version": "1.0.0",
+      "version": "0.0.1",
       "topics": [
         "checking"
       ],
@@ -87,7 +87,7 @@
       "slug": "publish",
       "name": "publish",
       "description": "Take approved drafts — often written with the cross-post, linkedin-post, or x-thread skills — and ship them for real through Inklate: create the post, sync per-channel variants, validate against each platform's live rules, fix what can be fixed, and publish now or schedule for later. Covers LinkedIn, X (Twitter), Instagram, and Facebook. Use when the user says \"publish this\", \"ship these drafts\", \"post this to LinkedIn now\", or \"schedule this post\". Requires the Inklate MCP connection. Reads social-context.md when present to keep variants on-voice. Nothing goes out without a green preflight and an explicit yes from the user.",
-      "version": "1.0.0",
+      "version": "0.0.1",
       "topics": [
         "publishing",
         "cross-posting"
@@ -113,7 +113,7 @@
       "slug": "schedule-week",
       "name": "schedule-week",
       "description": "Turn a content plan — often produced by the content-calendar or repurpose skills — into real scheduled placements on the real calendar: parse the plan, map every row to a connected channel, validate each post against live platform rules, propose the full week's schedule, and book it. Covers LinkedIn, X (Twitter), Instagram, and Facebook. Use when the user says \"schedule my week\", \"schedule this plan\", \"put my calendar on the calendar\", or \"schedule these posts\". Requires the Inklate MCP connection. Reads social-context.md when present for cadence and voice. The receipt is the week as a table of real scheduled times and post IDs, verified against the queue.",
-      "version": "1.0.0",
+      "version": "0.0.1",
       "topics": [
         "planning",
         "publishing"

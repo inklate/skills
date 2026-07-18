@@ -1,0 +1,24 @@
+{
+  "skill_name": "schedule-week",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "schedule my content plan for next week",
+      "expected_output": "Every plan row is mapped to a connected channel, validated against live rules, proposed as a full-week schedule, and booked — with a receipt table of real scheduled times and post IDs.",
+      "assertions": [
+        "Maps each plan row to a connected channel",
+        "Validates each post before booking",
+        "Ends with a receipt table of scheduled times and post IDs verified against the queue"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "book this two-week calendar onto the real calendar",
+      "expected_output": "The schedule is proposed for confirmation, then booked; unmappable rows are flagged rather than silently dropped.",
+      "assertions": [
+        "Flags rows that can't be mapped to a channel instead of dropping them",
+        "Confirms the proposed schedule before booking"
+      ]
+    }
+  ]
+}

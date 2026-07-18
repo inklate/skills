@@ -1,0 +1,39 @@
+name: Release
+
+# Changesets-driven release. On every push to main:
+#   - if changeset files exist → open/update the "Version Packages" PR
+#     (runs `bun run version`: bumps package.json + CHANGELOG, rebuilds manifests)
+#   - if none remain (that PR just merged) → run `bun run release`, which cuts a
+#     GitHub Release for the new version with the per-skill zips attached.
+on:
+  push:
+    branches: [main]
+
+concurrency: release
+
+permissions:
+  contents: write # create tags + GitHub Releases
+  pull-requests: write # open the "Version Packages" PR
+
+env:
+  BUN_VERSION: "1.3.10"
+
+jobs:
+  release:
+    # Don't run the release machinery on forks.
+    if: github.repository == 'inklate/skills'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: ${{ env.BUN_VERSION }}
+      - run: bun install --frozen-lockfile
+      - uses: changesets/action@v1
+        with:
+          version: bun run version
+          publish: bun run release
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

@@ -10,12 +10,24 @@ description: >
   Requires the Inklate MCP connection. Reads
   social-context.md when present to keep variants on-voice. Nothing goes out without a
   green preflight and an explicit yes from the user.
+license: MIT
 metadata:
-  version: 1.0.0
-  topics: [publishing, cross-posting]
+  version: 0.0.1
+  topics:
+    - publishing
+    - cross-posting
   examplePrompt: "Publish these two drafts to LinkedIn and X"
-  pairsWith: [cross-post, linkedin-post, x-thread]
-  mcpTools: [create_post, sync_variants, preflight_post, apply_fix, publish_post, schedule_post]
+  pairsWith:
+    - cross-post
+    - linkedin-post
+    - x-thread
+  mcpTools:
+    - create_post
+    - sync_variants
+    - preflight_post
+    - apply_fix
+    - publish_post
+    - schedule_post
 ---
 
 Turn approved drafts into real published or scheduled posts, with per-channel validation between the draft and the send button.

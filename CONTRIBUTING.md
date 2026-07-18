@@ -15,4 +15,7 @@ Every skill here requires the Inklate MCP connection and must:
 
 ## Workflow
 
-Frontmatter contract and body shape are validated by `bun run validate`; regenerate the committed artifacts with `bun run build:index` after any skill change. Test end-to-end against a staging workspace before opening a PR.
+1. Frontmatter contract and body shape are validated by `bun run validate` (plus the canonical `skills-ref` cross-check via `bun run validate:spec`). Write YAML in block style and ship an `evals/evals.json` (agentskills.io format) for the skill.
+2. Regenerate the committed artifacts with `bun run build:index` and fix style with `bun run format`; `bun run check` must pass.
+3. Add a changeset — `bun run changeset` — describing your change; it drives versioning and the changelog. See [RELEASING.md](RELEASING.md).
+4. Test end-to-end against a staging workspace before opening a PR.
