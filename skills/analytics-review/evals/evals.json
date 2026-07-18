@@ -1,0 +1,24 @@
+{
+  "skill_name": "analytics-review",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "review my week",
+      "expected_output": "The period's posts and their real metrics are pulled per channel, an honest read of what worked and what didn't, and exactly three concrete content moves for next week.",
+      "assertions": [
+        "Uses real metrics pulled from connected channels",
+        "Shows metric gaps as gaps rather than guessing",
+        "Ends with three concrete content moves"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "how did my posts do this month?",
+      "expected_output": "A metrics-grounded retro tied back to the user's pillars and goals from social-context.md, not generic growth advice.",
+      "assertions": [
+        "Ties findings to the user's pillars/goals when social-context.md is present",
+        "Avoids generic, non-data-backed advice"
+      ]
+    }
+  ]
+}

@@ -9,12 +9,17 @@ description: >
   present so drafted replies match the user's voice and red lines. Leads get flagged
   prominently — the inbox is where revenue hides. Replies are drafted for the user to
   send, never sent on their behalf.
+license: MIT
 metadata:
-  version: 1.0.0
-  topics: [engagement]
+  version: 0.0.1
+  topics:
+    - engagement
   examplePrompt: "Triage my inbox and draft replies to anything that needs one"
-  pairsWith: [reply-writer]
-  mcpTools: [list_interactions, search_content]
+  pairsWith:
+    - reply-writer
+  mcpTools:
+    - list_interactions
+    - search_content
 ---
 
 Triage every real interaction across the user's channels and hand back a worked inbox: buckets, priorities, and paste-ready replies.

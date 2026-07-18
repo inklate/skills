@@ -9,12 +9,18 @@ description: >
   smoke test that every other Inklate skill assumes has already passed. Reads
   social-context.md when present and offers to pre-fill its Platforms section from the
   channels that are actually connected. Run this first, once per workspace.
+license: MIT
 metadata:
-  version: 1.0.0
-  topics: [foundation]
+  version: 0.0.1
+  topics:
+    - foundation
   examplePrompt: "Set up Inklate and show me my connected channels"
-  pairsWith: [social-context]
-  mcpTools: [list_organizations, list_channels, get_capabilities]
+  pairsWith:
+    - social-context
+  mcpTools:
+    - list_organizations
+    - list_channels
+    - get_capabilities
 ---
 
 Verify the Inklate connection, inventory the connected channels with their real capability rules, and leave the workspace ready for every other skill.

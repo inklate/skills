@@ -1,18 +1,28 @@
-// Build skills-index.json (the repo→site contract) and the README skill table
-// (between the SKILLS:START/END markers). `--check` verifies both are current
-// without writing — CI runs it so the committed artifacts can't drift from the
-// skills. generatedAt is informational and ignored by the drift check.
+// Build every generated artifact from the skills — the repo's single source of
+// truth — and, with `--check`, verify the committed copies are current without
+// writing. CI runs `--check` so the artifacts can't drift from the skills.
+//
+// Generated artifacts:
+//   - skills-index.json               (the repo→site contract)
+//   - README.md skill table           (between the SKILLS:START/END markers)
+//   - .claude-plugin/plugin.json       ┐ Claude Code plugin manifests, only when
+//   - .claude-plugin/marketplace.json  ┘ repo.config.json declares a `plugin` block
+//
+// generatedAt is informational and ignored by the drift check.
 import { execSync } from "node:child_process";
 import { readFileSync, writeFileSync } from "node:fs";
-import { join } from "node:path";
+import { join, relative } from "node:path";
+import * as prettier from "prettier";
 import { config, firstSentence, loadSkills, repoRoot } from "./lib.mjs";
 
 const check = process.argv.includes("--check");
 const skills = loadSkills();
 const isProductRepo = config.toolLint;
+const pkg = JSON.parse(readFileSync(join(repoRoot, "package.json"), "utf8"));
 
-// --- skills-index.json ---------------------------------------------------------
+const asJson = (value) => `${JSON.stringify(value, null, 2)}\n`;
 
+// skills-index.json
 function generatedAt() {
   try {
     return execSync("git log -1 --format=%cI -- skills", {
@@ -42,10 +52,60 @@ const index = {
     ...(fm.metadata.mcpTools ? { mcpTools: fm.metadata.mcpTools } : {}),
   })),
 };
-const indexJson = `${JSON.stringify(index, null, 2)}\n`;
 
-// --- README table ----------------------------------------------------------------
+// Claude Code plugin manifests — the whole repo is one plugin (`source: "./"`),
+// and skills are auto-discovered from skills/, so we never enumerate them here.
+// Version is sourced from package.json so there is exactly one place to bump it.
+const jsonArtifacts = [
+  {
+    path: join(repoRoot, "skills-index.json"),
+    content: asJson(index),
+    stripDate: true,
+  },
+];
 
+if (config.plugin) {
+  const p = config.plugin;
+  const pluginManifest = {
+    name: p.name,
+    displayName: p.displayName,
+    version: pkg.version,
+    description: p.description,
+    author: p.author,
+    homepage: p.homepage,
+    repository: p.repository,
+    license: p.license,
+    keywords: p.keywords,
+  };
+  const marketplace = {
+    name: p.marketplaceName,
+    owner: p.owner,
+    plugins: [
+      {
+        name: p.name,
+        source: "./",
+        description: p.description,
+        version: pkg.version,
+        author: p.author,
+        homepage: p.homepage,
+        license: p.license,
+        keywords: p.keywords,
+      },
+    ],
+  };
+  jsonArtifacts.push(
+    {
+      path: join(repoRoot, ".claude-plugin/plugin.json"),
+      content: asJson(pluginManifest),
+    },
+    {
+      path: join(repoRoot, ".claude-plugin/marketplace.json"),
+      content: asJson(marketplace),
+    },
+  );
+}
+
+// README table
 const mono = (items) => items.map((i) => `\`${i}\``).join(", ");
 const escape = (text) => text.replaceAll("|", "\\|");
 
@@ -57,7 +117,10 @@ if (isProductRepo) {
     ...skills.map(({ frontmatter: fm }) => {
       const link = `[\`${fm.name}\`](skills/${fm.name}/SKILL.md)`;
       const pairs = (fm.metadata.pairsWith ?? [])
-        .map((p) => `[\`${p}\`](https://github.com/${config.siblingRepo}/blob/main/skills/${p}/SKILL.md)`)
+        .map(
+          (p) =>
+            `[\`${p}\`](https://github.com/${config.siblingRepo}/blob/main/skills/${p}/SKILL.md)`,
+        )
         .join(", ");
       return `| ${link} | ${pairs} | ${mono(fm.metadata.mcpTools ?? [])} | ${escape(firstSentence(fm.description))} |`;
     }),
@@ -87,29 +150,48 @@ if (!markers.test(readme)) {
   console.error("✗ README.md is missing the SKILLS:START/END markers");
   process.exit(1);
 }
-const nextReadme = readme.replace(markers, `$1\n\n${table.join("\n")}\n\n$2`);
 
-// --- write or check ---------------------------------------------------------------
+const prettierOptions = (await prettier.resolveConfig(readmePath)) ?? {};
+const formattedTable = (
+  await prettier.format(table.join("\n"), {
+    ...prettierOptions,
+    parser: "markdown",
+  })
+).trimEnd();
+const nextReadme = readme.replace(markers, `$1\n\n${formattedTable}\n\n$2`);
 
-const indexPath = join(repoRoot, "skills-index.json");
+// write or check
+const stripDate = (text) =>
+  text.replace(/"generatedAt": "[^"]*"/, '"generatedAt": ""');
+
 if (check) {
-  const stripDate = (text) => text.replace(/"generatedAt": "[^"]*"/, '"generatedAt": ""');
-  let current = "";
-  try {
-    current = readFileSync(indexPath, "utf8");
-  } catch {
-    // missing file fails the comparison below
-  }
   const drift = [];
-  if (stripDate(current) !== stripDate(indexJson)) drift.push("skills-index.json");
+  for (const artifact of jsonArtifacts) {
+    let current = "";
+    try {
+      current = readFileSync(artifact.path, "utf8");
+    } catch {
+      // missing file fails the comparison below
+    }
+    const norm = artifact.stripDate ? stripDate : (text) => text;
+    if (norm(current) !== norm(artifact.content))
+      drift.push(relative(repoRoot, artifact.path));
+  }
   if (readme !== nextReadme) drift.push("README.md skill table");
   if (drift.length > 0) {
-    console.error(`✗ stale: ${drift.join(", ")} — run \`npm run build:index\` and commit`);
+    console.error(
+      `✗ stale: ${drift.join(", ")} — run \`bun run build:index\` and commit`,
+    );
     process.exit(1);
   }
-  console.log("✓ skills-index.json and README table are current");
+  console.log(
+    `✓ ${jsonArtifacts.length} generated file(s) + README table are current`,
+  );
 } else {
-  writeFileSync(indexPath, indexJson);
+  for (const artifact of jsonArtifacts)
+    writeFileSync(artifact.path, artifact.content);
   writeFileSync(readmePath, nextReadme);
-  console.log(`✓ wrote skills-index.json (${skills.length} skills) and README table`);
+  console.log(
+    `✓ wrote ${jsonArtifacts.length} generated file(s) (${skills.length} skills) and README table`,
+  );
 }

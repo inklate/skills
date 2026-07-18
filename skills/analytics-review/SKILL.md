@@ -9,12 +9,20 @@ description: >
   or asks "how did my posts do". Requires the Inklate MCP connection. Reads
   social-context.md when present so recommendations tie back to the user's pillars and
   goals rather than generic growth advice.
+license: MIT
 metadata:
-  version: 1.0.0
-  topics: [analytics, planning]
+  version: 0.0.1
+  topics:
+    - analytics
+    - planning
   examplePrompt: "Review last week's posts and tell me what to double down on"
-  pairsWith: [social-audit, content-calendar]
-  mcpTools: [get_post_metrics, get_channel_metrics, list_posts]
+  pairsWith:
+    - social-audit
+    - content-calendar
+  mcpTools:
+    - get_post_metrics
+    - get_channel_metrics
+    - list_posts
 ---
 
 Review the period's real performance and leave the user with an honest read and three specific moves for next week.

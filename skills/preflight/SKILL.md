@@ -10,12 +10,18 @@ description: >
   Requires the Inklate MCP connection.
   Reads social-context.md when present so fixes stay on-voice. Ends with a per-channel
   verdict table — green, fixed-then-green, or blocked with the reason.
+license: MIT
 metadata:
-  version: 1.0.0
-  topics: [checking]
+  version: 0.0.1
+  topics:
+    - checking
   examplePrompt: "Preflight this draft against all my connected channels"
-  pairsWith: [post-check]
-  mcpTools: [preflight_post, apply_fix, get_capabilities]
+  pairsWith:
+    - post-check
+  mcpTools:
+    - preflight_post
+    - apply_fix
+    - get_capabilities
 ---
 
 Validate a draft against the real rules of the user's real channels, fix what can be fixed, and deliver an honest per-channel verdict.

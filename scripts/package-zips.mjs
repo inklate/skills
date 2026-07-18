@@ -11,8 +11,11 @@ mkdirSync(outDir, { recursive: true });
 
 const skills = loadSkills();
 for (const { dir } of skills) {
-  execSync(`zip -qr ${JSON.stringify(join(outDir, `${dir}.zip`))} ${JSON.stringify(dir)}`, {
-    cwd: join(repoRoot, "skills"),
-  });
+  execSync(
+    `zip -qr ${JSON.stringify(join(outDir, `${dir}.zip`))} ${JSON.stringify(dir)}`,
+    {
+      cwd: join(repoRoot, "skills"),
+    },
+  );
 }
 console.log(`✓ ${skills.length} zips in dist/zips/`);
