@@ -1,7 +1,7 @@
 {
   "name": "inklate-skills",
   "displayName": "Inklate Skills",
-  "version": "0.0.1",
+  "version": "0.0.2",
   "description": "Skills that let your agent ship: publish, schedule, preflight, reply, and measure through Inklate. Requires an Inklate account and the Inklate MCP connection.",
   "author": {
     "name": "Inklate",
