@@ -16,7 +16,7 @@ metadata:
     - engagement
   examplePrompt: "Triage my inbox and draft replies to anything that needs one"
   pairsWith:
-    - reply-writer
+    - social-reply
   mcpTools:
     - list_interactions
     - search_content

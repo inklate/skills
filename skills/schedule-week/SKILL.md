@@ -1,7 +1,7 @@
 ---
 name: schedule-week
 description: >
-  Turn a content plan — often produced by the content-calendar or repurpose skills — into
+  Turn a content plan — often produced by the social-calendar or social-repurpose skills — into
   real scheduled placements on the real calendar: parse the plan, map every row to a
   connected channel, validate each post against live platform rules, propose the full
   week's schedule, and book it. Covers LinkedIn, X (Twitter), Instagram, and Facebook.
@@ -18,8 +18,8 @@ metadata:
     - publishing
   examplePrompt: "Schedule this two-week content plan across my channels"
   pairsWith:
-    - content-calendar
-    - repurpose
+    - social-calendar
+    - social-repurpose
   mcpTools:
     - preflight_post
     - schedule_placements

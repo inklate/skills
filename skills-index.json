@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-07-18T12:46:09+05:30",
+  "generatedAt": "2026-07-18T12:50:29+05:30",
   "repo": "inklate/skills",
   "skills": [
     {
@@ -16,7 +16,7 @@
       "githubUrl": "https://github.com/inklate/skills/blob/main/skills/analytics-review/SKILL.md",
       "pairsWith": [
         "social-audit",
-        "content-calendar"
+        "social-calendar"
       ],
       "mcpTools": [
         "get_post_metrics",
@@ -36,7 +36,7 @@
       "rawUrl": "https://raw.githubusercontent.com/inklate/skills/main/skills/inbox/SKILL.md",
       "githubUrl": "https://github.com/inklate/skills/blob/main/skills/inbox/SKILL.md",
       "pairsWith": [
-        "reply-writer"
+        "social-reply"
       ],
       "mcpTools": [
         "list_interactions",
@@ -75,7 +75,7 @@
       "rawUrl": "https://raw.githubusercontent.com/inklate/skills/main/skills/preflight/SKILL.md",
       "githubUrl": "https://github.com/inklate/skills/blob/main/skills/preflight/SKILL.md",
       "pairsWith": [
-        "post-check"
+        "social-check"
       ],
       "mcpTools": [
         "preflight_post",
@@ -86,7 +86,7 @@
     {
       "slug": "publish",
       "name": "publish",
-      "description": "Take approved drafts — often written with the cross-post, linkedin-post, or x-thread skills — and ship them for real through Inklate: create the post, sync per-channel variants, validate against each platform's live rules, fix what can be fixed, and publish now or schedule for later. Covers LinkedIn, X (Twitter), Instagram, and Facebook. Use when the user says \"publish this\", \"ship these drafts\", \"post this to LinkedIn now\", or \"schedule this post\". Requires the Inklate MCP connection. Reads social-context.md when present to keep variants on-voice. Nothing goes out without a green preflight and an explicit yes from the user.",
+      "description": "Take approved drafts — often written with the social-crosspost, social-post, or social-thread skills — and ship them for real through Inklate: create the post, sync per-channel variants, validate against each platform's live rules, fix what can be fixed, and publish now or schedule for later. Covers LinkedIn, X (Twitter), Instagram, and Facebook. Use when the user says \"publish this\", \"ship these drafts\", \"post this to LinkedIn now\", or \"schedule this post\". Requires the Inklate MCP connection. Reads social-context.md when present to keep variants on-voice. Nothing goes out without a green preflight and an explicit yes from the user.",
       "version": "0.0.1",
       "topics": [
         "publishing",
@@ -96,9 +96,9 @@
       "rawUrl": "https://raw.githubusercontent.com/inklate/skills/main/skills/publish/SKILL.md",
       "githubUrl": "https://github.com/inklate/skills/blob/main/skills/publish/SKILL.md",
       "pairsWith": [
-        "cross-post",
-        "linkedin-post",
-        "x-thread"
+        "social-crosspost",
+        "social-post",
+        "social-thread"
       ],
       "mcpTools": [
         "create_post",
@@ -112,7 +112,7 @@
     {
       "slug": "schedule-week",
       "name": "schedule-week",
-      "description": "Turn a content plan — often produced by the content-calendar or repurpose skills — into real scheduled placements on the real calendar: parse the plan, map every row to a connected channel, validate each post against live platform rules, propose the full week's schedule, and book it. Covers LinkedIn, X (Twitter), Instagram, and Facebook. Use when the user says \"schedule my week\", \"schedule this plan\", \"put my calendar on the calendar\", or \"schedule these posts\". Requires the Inklate MCP connection. Reads social-context.md when present for cadence and voice. The receipt is the week as a table of real scheduled times and post IDs, verified against the queue.",
+      "description": "Turn a content plan — often produced by the social-calendar or social-repurpose skills — into real scheduled placements on the real calendar: parse the plan, map every row to a connected channel, validate each post against live platform rules, propose the full week's schedule, and book it. Covers LinkedIn, X (Twitter), Instagram, and Facebook. Use when the user says \"schedule my week\", \"schedule this plan\", \"put my calendar on the calendar\", or \"schedule these posts\". Requires the Inklate MCP connection. Reads social-context.md when present for cadence and voice. The receipt is the week as a table of real scheduled times and post IDs, verified against the queue.",
       "version": "0.0.1",
       "topics": [
         "planning",
@@ -122,8 +122,8 @@
       "rawUrl": "https://raw.githubusercontent.com/inklate/skills/main/skills/schedule-week/SKILL.md",
       "githubUrl": "https://github.com/inklate/skills/blob/main/skills/schedule-week/SKILL.md",
       "pairsWith": [
-        "content-calendar",
-        "repurpose"
+        "social-calendar",
+        "social-repurpose"
       ],
       "mcpTools": [
         "preflight_post",

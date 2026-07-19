@@ -1,7 +1,7 @@
 ---
 name: publish
 description: >
-  Take approved drafts — often written with the cross-post, linkedin-post, or x-thread
+  Take approved drafts — often written with the social-crosspost, social-post, or social-thread
   skills — and ship them for real through Inklate: create the post, sync per-channel
   variants, validate against each platform's live rules, fix what can be fixed, and
   publish now or schedule for later. Covers LinkedIn, X (Twitter), Instagram, and
@@ -18,9 +18,9 @@ metadata:
     - cross-posting
   examplePrompt: "Publish these two drafts to LinkedIn and X"
   pairsWith:
-    - cross-post
-    - linkedin-post
-    - x-thread
+    - social-crosspost
+    - social-post
+    - social-thread
   mcpTools:
     - create_post
     - sync_variants

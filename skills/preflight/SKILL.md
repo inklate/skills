@@ -17,7 +17,7 @@ metadata:
     - checking
   examplePrompt: "Preflight this draft against all my connected channels"
   pairsWith:
-    - post-check
+    - social-check
   mcpTools:
     - preflight_post
     - apply_fix
