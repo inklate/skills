@@ -37,25 +37,3 @@ jobs:
       # The committed index, README table, and .claude-plugin/ manifests must
       # match a fresh build.
       - run: bun scripts/build-index.mjs --check
-
-  # Rebuild the inklate.com skills directory when skills change on main.
-  # No-ops until the SITE_DISPATCH_TOKEN secret (PAT with repo dispatch
-  # scope on the monorepo) is configured — see the site plan, Phase 3.
-  dispatch-site-rebuild:
-    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
-    needs: check
-    runs-on: ubuntu-latest
-    steps:
-      - name: Trigger marketing site rebuild
-        env:
-          TOKEN: ${{ secrets.SITE_DISPATCH_TOKEN }}
-        run: |
-          if [ -z "$TOKEN" ]; then
-            echo "SITE_DISPATCH_TOKEN not set — skipping site rebuild dispatch"
-            exit 0
-          fi
-          curl -sf -X POST \
-            -H "Authorization: Bearer $TOKEN" \
-            -H "Accept: application/vnd.github+json" \
-            https://api.github.com/repos/inklate/console/dispatches \
-            -d '{"event_type":"skills-updated","client_payload":{"repo":"${{ github.repository }}"}}'
