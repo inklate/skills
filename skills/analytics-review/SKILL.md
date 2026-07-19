@@ -18,7 +18,7 @@ metadata:
   examplePrompt: "Review last week's posts and tell me what to double down on"
   pairsWith:
     - social-audit
-    - content-calendar
+    - social-calendar
   mcpTools:
     - get_post_metrics
     - get_channel_metrics
@@ -52,7 +52,7 @@ Read `social-context.md` (project root, then `.agents/social-context.md`) if pre
 7. **What worked / what didn't.** Two short lists, each item citing its number ("the contrarian take drew 4x your median impressions"). Attribute honestly: if the sample is 3 posts, say the pattern is weak. Never invent causality the data can't support.
 8. **Three moves for next week.** Exactly three, each concrete enough to act on without discussion — a topic, a format, and a cadence or channel adjustment, each tied to a pillar (when known) and to the evidence from step 7. "Post more consistently" fails; "the two build-in-public posts beat everything else — make Tuesday a fixed build-in-public slot on LinkedIn" passes.
 9. If the user asks about follower growth beyond the channel summary, note that `get_channel_metrics` is the source and report the period delta per channel alongside the post table.
-10. Offer the bridge: hand the three moves to the `content-calendar` skill to plan next week, or to `schedule-week` if drafts already exist.
+10. Offer the bridge: hand the three moves to the `social-calendar` skill to plan next week, or to `schedule-week` if drafts already exist.
 
 ## Quality bar
 
@@ -76,4 +76,4 @@ End with the period's metrics table and the three moves:
 
 Below the table: channel-level context (follower delta and reach per channel for the period), the what-worked and what-didn't lists with their numbers, and then **the three moves for next week**, numbered, each with its pillar and its evidence.
 
-Close with the offer to turn the moves into next week's plan via `content-calendar`, or into booked placements via `schedule-week` if drafts exist.
+Close with the offer to turn the moves into next week's plan via `social-calendar`, or into booked placements via `schedule-week` if drafts exist.
