@@ -1,0 +1,35 @@
+{
+  "skill_name": "inbox-triage",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "work my inbox",
+      "expected_output": "Real comments and mentions are pulled and triaged into buckets (question, praise, objection, lead, spam), with on-voice reply drafts and leads flagged prominently.",
+      "assertions": [
+        "Pulls real interactions from connected channels",
+        "Buckets each item (question / praise / objection / lead / spam)",
+        "Flags leads prominently",
+        "Drafts replies for the user to send \u2014 never sends them automatically"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "any comments I should answer today?",
+      "expected_output": "A triaged shortlist with recommended actions; drafts stay on-voice and never invent product facts.",
+      "assertions": [
+        "Recommends an action per item",
+        "Reply drafts do not invent product facts"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "check my DMs on LinkedIn",
+      "expected_output": "A statement that direct messages are not ingested — only comments and mentions — followed by the comments and mentions that are available, rather than an empty result implying the DMs were clear.",
+      "assertions": [
+        "Says DMs are not available rather than reporting zero DMs",
+        "Does not present an empty inbox as though DMs were checked",
+        "Offers the comments and mentions that do exist"
+      ]
+    }
+  ]
+}

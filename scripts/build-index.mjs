@@ -50,6 +50,9 @@ const index = {
     githubUrl: `https://github.com/${config.repo}/blob/main/skills/${dir}/SKILL.md`,
     ...(fm.metadata.pairsWith ? { pairsWith: fm.metadata.pairsWith } : {}),
     ...(fm.metadata.mcpTools ? { mcpTools: fm.metadata.mcpTools } : {}),
+    ...(fm.metadata.cliCommands
+      ? { cliCommands: fm.metadata.cliCommands }
+      : {}),
   })),
 };
 
@@ -111,8 +114,11 @@ const escape = (text) => text.replaceAll("|", "\\|");
 
 let table;
 if (isProductRepo) {
+  // The CLI is the primary transport, so the table shows the commands a skill
+  // drives; each skill's frontmatter carries the MCP twin of every one of them
+  // (and skills-index.json carries both lists in full).
   table = [
-    "| Skill | Pairs with | MCP tools | What it does |",
+    "| Skill | Pairs with | Drives (`inklate …`) | What it does |",
     "| --- | --- | --- | --- |",
     ...skills.map(({ frontmatter: fm }) => {
       const link = `[\`${fm.name}\`](skills/${fm.name}/SKILL.md)`;
@@ -122,7 +128,7 @@ if (isProductRepo) {
             `[\`${p}\`](https://github.com/${config.siblingRepo}/blob/main/skills/${p}/SKILL.md)`,
         )
         .join(", ");
-      return `| ${link} | ${pairs} | ${mono(fm.metadata.mcpTools ?? [])} | ${escape(firstSentence(fm.description))} |`;
+      return `| ${link} | ${pairs} | ${mono(fm.metadata.cliCommands ?? fm.metadata.mcpTools ?? [])} | ${escape(firstSentence(fm.description))} |`;
     }),
   ];
 } else {

@@ -1,0 +1,26 @@
+{
+  "skill_name": "posts-create",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "draft this announcement on Inklate for LinkedIn and X and get it green",
+      "expected_output": "A draft post created on both channels, preflighted, auto-fixes applied with before/after shown, ending green with the post ID and the exact publish command — nothing published.",
+      "assertions": [
+        "Creates the draft and runs preflight before declaring anything ready",
+        "Shows each applied fix as a before/after",
+        "Ends with a green verdict per channel and the post ID",
+        "Does not publish or schedule anything"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "make this post pass validation for Instagram, it has a local image at ./hero.png",
+      "expected_output": "The image is uploaded first (file id captured), the draft is created with it attached, and the Instagram placement is validated — with the media requirement satisfied by the upload.",
+      "assertions": [
+        "Uploads the local file before or with the create call",
+        "References the returned file id (or path-attach) on the draft",
+        "Reports the Instagram verdict from a real preflight run"
+      ]
+    }
+  ]
+}

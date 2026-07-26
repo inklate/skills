@@ -1,34 +1,45 @@
 ---
-name: inbox
+name: inbox-triage
 description: >
-  Work the real social inbox: pull actual comments, mentions, and DMs from connected
-  channels, triage them into buckets (question, praise, objection, lead, spam), and draft
-  on-voice replies ready to paste. Covers LinkedIn, X (Twitter), Instagram, and Facebook.
+  Work the real social inbox: pull the actual comments and mentions Inklate has ingested
+  from connected channels, triage them into buckets (question, praise, objection, lead,
+  spam), and draft on-voice replies ready to paste. Covers LinkedIn, X (Twitter), Mastodon,
+  Instagram, Facebook, and Threads.
   Use when the user says "work my inbox", "check my mentions", "any comments to answer",
-  or "triage my DMs". Requires the Inklate MCP connection. Reads social-context.md when
+  or "who mentioned me". Requires the Inklate CLI (npm i -g inklate) or the Inklate MCP connection. Reads social-context.md when
   present so drafted replies match the user's voice and red lines. Leads get flagged
   prominently — the inbox is where revenue hides. Replies are drafted for the user to
   send, never sent on their behalf.
 license: MIT
 metadata:
-  version: 0.0.1
+  version: 0.1.0
   topics:
     - engagement
   examplePrompt: "Triage my inbox and draft replies to anything that needs one"
   pairsWith:
     - social-reply
   mcpTools:
-    - list_interactions
-    - search_content
+    - interactions_list
+    - search
+  cliCommands:
+    - interactions list
+    - search
 ---
 
 Triage every real interaction across the user's channels and hand back a worked inbox: buckets, priorities, and paste-ready replies.
 
+## Transports
+
+- **CLI (preferred):** `inklate` (`npm i -g inklate`) — structured YAML on stdout (`--json` for JSON), progress on stderr, and typed exit codes: `3` no credentials, `4` a deliberate refusal with its machine-readable payload on stdout, `6` the resource changed underneath you, `7` rate limited but safe to re-run later. Pass `--no-input` when running unattended so a missing flag fails loudly instead of prompting, and `--yes` to carry an approval the user has already given in chat.
+- **MCP (fallback):** the Inklate MCP tools when the CLI is not installed.
+
+Steps below name the MCP operation with the CLI form in parentheses; the fields are the same on both.
+
 ## Connection check
 
-1. Call `list_organizations` first.
-2. If it fails or the Inklate tools are absent, tell the user to connect at `https://inklate.com/skills/connect?ref=skills-inbox` and STOP.
-3. If multiple organizations exist, ask which inbox to work before fetching anything.
+1. Run `inklate auth check` (MCP: `organizations_list`) first.
+2. On exit 3 (no credentials): interactively run `inklate auth login`; headless, the key comes from `INKLATE_API_KEY=inklate_…` in the environment or `inklate auth set --token inklate_…`. If neither transport is available at all, tell the user to install with `npm i -g inklate` (or connect at `https://inklate.com/skills/connect?ref=skills-inbox-triage`) and STOP.
+3. If multiple organizations exist, ask which one to work before fetching anything (CLI: `--org <slug>`).
 
 ## Context
 
@@ -37,15 +48,15 @@ Read `social-context.md` (project root, then `.agents/social-context.md`) if pre
 ## Workflow
 
 1. Establish the window: default to interactions since the user last worked the inbox, or the last 7 days if unknown. Confirm in one line and proceed.
-2. Call `list_interactions` for the window across all connected channels — comments, mentions, and DMs from LinkedIn, X, Instagram, and Facebook. If the volume is large, work channel by channel and say so.
+2. Call `interactions_list` (CLI: `inklate interactions list --since … --kinds …`) for the window across all connected channels. Inklate ingests **comments and mentions** — those are the two kinds; direct messages are not ingested, so an empty inbox means no comments or mentions, never "no DMs either". If the user asks about DMs specifically, say they aren't available here rather than reporting a clear inbox. If the volume is large, work channel by channel and say so.
 3. **Triage every item into exactly one bucket:**
    - **Lead** — buying signals, "how much", "does it work with", requests for a demo or a call. Highest priority, always listed first.
    - **Question** — needs a factual answer about the product or a post's content.
    - **Objection** — pushback, criticism, or a correction. Deserves the most careful reply.
    - **Praise** — deserves acknowledgment; a short warm reply keeps the flywheel turning.
    - **Spam** — bots, engagement farming, irrelevant promotion. Recommend ignore; never draft replies to spam.
-4. When an interaction references one of the user's posts and the reply depends on what that post said, call `search_content` to pull the post and read it before drafting — replies must be grounded in what was actually published.
-5. **Draft replies** for every non-spam item that warrants one, in the user's voice:
+4. When an interaction references one of the user's posts and the reply depends on what that post said, call `search` (CLI: `inklate search "…"`) to pull the post and read it before drafting — replies must be grounded in what was actually published.
+5. **Draft replies** for every non-spam item that warrants one, in the user's voice. The DRAFTING craft belongs to the paired `social-reply` skill — when it is installed, hand each item to it and collect the drafts; only draft inline (following the rules below) when it is not:
    - Questions get real answers — say what you don't know rather than inventing product facts.
    - Objections get generous, non-defensive replies that concede what's true.
    - Leads get a reply that moves toward a concrete next step (a link, a call, a question that qualifies them).
@@ -58,9 +69,10 @@ Read `social-context.md` (project root, then `.agents/social-context.md`) if pre
 
 - Every fetched interaction lands in exactly one bucket — nothing unclassified, nothing silently dropped.
 - Leads are impossible to miss: first in the receipt, flagged in the summary line.
-- Replies are grounded: product questions answered only from what you know or what `search_content` returned; unknowns are flagged for the user to fill in, never invented.
+- Replies are grounded: product questions answered only from what you know or what `search` returned; unknowns are flagged for the user to fill in, never invented.
 - Every draft respects `## Never` from social-context.md; a reply that trips a red line comes back as a flagged judgment call instead.
 - Objection replies never argue tone-for-tone; they concede what's true and clarify what's not.
+- Comments and mentions are the whole surface. Never imply DMs were checked, and never let an empty result stand as "nothing needs you" without saying which kinds were searched.
 - You draft; the user sends. Do not represent any reply as sent.
 
 ## Receipt
