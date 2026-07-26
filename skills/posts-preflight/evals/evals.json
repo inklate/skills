@@ -1,10 +1,10 @@
 {
-  "skill_name": "preflight",
+  "skill_name": "posts-preflight",
   "evals": [
     {
       "id": 1,
       "prompt": "preflight this post for Instagram and LinkedIn",
-      "expected_output": "Live per-channel rules are fetched, violations are explained in plain language, auto-fixes are applied with a before/after, and the check re-runs until green — ending in a per-channel verdict table.",
+      "expected_output": "Live per-channel rules are fetched, violations are explained in plain language, auto-fixes are applied with a before/after, and the check re-runs until green \u2014 ending in a per-channel verdict table.",
       "assertions": [
         "Uses the channels' live rules, not a generic lint",
         "Explains each violation and shows the applied fix (before/after)",

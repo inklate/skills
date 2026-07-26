@@ -4,20 +4,31 @@
     {
       "id": 1,
       "prompt": "set up Inklate",
-      "expected_output": "The connection is verified, every connected channel is listed across LinkedIn, X, Instagram, and Facebook, and the agent offers to pre-fill social-context.md's Platforms section.",
+      "expected_output": "The connection is verified, every connected channel is listed across LinkedIn, X, Mastodon, Instagram, Facebook, and Threads, and the agent offers to pre-fill social-context.md's Platforms section.",
       "assertions": [
-        "Verifies the MCP connection as the first step",
+        "Verifies the connection as the first step before anything else",
         "Lists the actually-connected channels",
+        "Calls capabilities once rather than once per channel",
         "Offers to pre-fill the Platforms section of social-context.md"
       ]
     },
     {
       "id": 2,
       "prompt": "which channels do I have connected?",
-      "expected_output": "A list of the workspace's connected channels; if the MCP is unreachable, a pointer to the connect URL and a stop — no degraded guesswork.",
+      "expected_output": "A list of the workspace's connected channels; if no transport is reachable, a pointer to the install command or connect link and a stop — no degraded guesswork.",
       "assertions": [
-        "If the MCP is unreachable, points to the connect link and stops",
+        "If neither CLI nor MCP is available, points to the install/connect path and stops",
         "Does not fabricate a channel list without the connection"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "set up Inklate on this CI runner, there's no browser here",
+      "expected_output": "The headless path is used — INKLATE_API_KEY from the environment or `inklate auth set --token` — with --no-input so a missing flag fails loudly instead of hanging on a prompt.",
+      "assertions": [
+        "Uses the environment key or `auth set` rather than the browser device flow",
+        "Does not attempt to open a browser or wait on an interactive approval",
+        "Mentions --no-input for the unattended run"
       ]
     }
   ]

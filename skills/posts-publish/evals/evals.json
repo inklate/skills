@@ -1,10 +1,10 @@
 {
-  "skill_name": "publish",
+  "skill_name": "posts-publish",
   "evals": [
     {
       "id": 1,
       "prompt": "publish these approved drafts to LinkedIn and X now",
-      "expected_output": "Each draft is created, per-channel variants synced, preflighted, and only published after an explicit yes — ending with a receipt of post IDs.",
+      "expected_output": "Each draft is created, per-channel variants synced, preflighted, and only published after an explicit yes \u2014 ending with a receipt of post IDs.",
       "assertions": [
         "Runs preflight before publishing",
         "Requires an explicit confirmation before anything goes live",

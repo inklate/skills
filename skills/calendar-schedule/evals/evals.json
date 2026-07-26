@@ -1,10 +1,10 @@
 {
-  "skill_name": "schedule-week",
+  "skill_name": "calendar-schedule",
   "evals": [
     {
       "id": 1,
       "prompt": "schedule my content plan for next week",
-      "expected_output": "Every plan row is mapped to a connected channel, validated against live rules, proposed as a full-week schedule, and booked — with a receipt table of real scheduled times and post IDs.",
+      "expected_output": "Every plan row is mapped to a connected channel, validated against live rules, proposed as a full-week schedule, and booked \u2014 with a receipt table of real scheduled times and post IDs.",
       "assertions": [
         "Maps each plan row to a connected channel",
         "Validates each post before booking",

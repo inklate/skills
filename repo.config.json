@@ -7,9 +7,15 @@
     "marketplaceName": "inklate",
     "name": "inklate-skills",
     "displayName": "Inklate Skills",
-    "description": "Skills that let your agent ship: publish, schedule, preflight, reply, and measure through Inklate. Requires an Inklate account and the Inklate MCP connection.",
-    "owner": { "name": "Inklate", "url": "https://github.com/inklate" },
-    "author": { "name": "Inklate", "url": "https://inklate.com" },
+    "description": "Skills that let your agent ship: draft, validate, publish, schedule, edit, reply, and measure real posts through Inklate. Works with the Inklate CLI (npm i -g inklate) or the Inklate MCP connection.",
+    "owner": {
+      "name": "Inklate",
+      "url": "https://github.com/inklate"
+    },
+    "author": {
+      "name": "Inklate",
+      "url": "https://inklate.com"
+    },
     "homepage": "https://github.com/inklate/skills",
     "repository": "https://github.com/inklate/skills",
     "license": "MIT",

@@ -10,7 +10,11 @@
 //     any skill file — SKILL.md AND bundled references/scripts/evals — the
 //     funnel lives in the README, never in a skill
 //   - tool lint (inklate/skills only): every mcpTools entry exists in
-//     scripts/mcp-tools.json (synced from the product's MCP surface)
+//     scripts/mcp-tools.json and every cliCommands entry in
+//     scripts/cli-commands.json (both synced from the product's own surfaces),
+//     plus BODY COVERAGE — every `inklate <cmd>` and every MCP tool name the
+//     body actually drives must be declared in the matching list, so the
+//     frontmatter can't drift from the workflow it describes
 //   - cross-repo name collisions against the sibling repo's index
 //   - relative links (in SKILL.md and bundled markdown) resolve to real files,
 //     and every scripts//references/ path named in SKILL.md exists on disk
@@ -54,6 +58,61 @@ function walkFiles(root) {
   return out;
 }
 
+// Every skill opens with the same connection check, so these are a shared
+// prelude rather than a distinguishing capability: declaring them in all nine
+// skills would bury the tools that actually differ. Exempt from body coverage.
+const PRELUDE_CLI = new Set([
+  "auth check",
+  "auth login",
+  "auth set",
+  "organizations list",
+]);
+
+/** CLI address → MCP tool name. Mechanical: spaces and hyphens become
+ *  underscores (docs/mcp-tool-rename-plan.md, "All-underscore MCP names"). */
+const mcpTwin = (command) => command.replaceAll(/[\s-]/g, "_");
+
+/** MCP tool name → CLI address, or null when the tool has no CLI door.
+ *  Underscores are ambiguous (they stand for both a space and a hyphen), so
+ *  resolve against the synced command list instead of guessing. */
+function cliTwin(tool, knownCliCommands) {
+  for (const command of knownCliCommands) {
+    if (mcpTwin(command) === tool) return command;
+  }
+  return null;
+}
+
+// A skill's prose names a command for one of two reasons: it runs it, or it
+// hands it to the user / another skill as the next step. Only the first belongs
+// in cliCommands — declaring a handoff would claim a capability the skill's own
+// quality bar disclaims (posts-create explicitly never publishes). The two
+// idioms are stable enough to scope by line.
+const HANDOFF_LINE = /hand ?off|never run|next (?:command|action|step)/i;
+
+/** Every CLI command the body actually invokes. Matches `inklate <words>` in
+ *  backticks and resolves the longest command address that the synced list
+ *  knows, so flags and arguments after the address are ignored. Lines that
+ *  frame the command as a handoff are skipped. */
+function cliCommandsInBody(body, knownCliCommands) {
+  const found = new Set();
+  for (const line of body.split("\n")) {
+    if (HANDOFF_LINE.test(line)) continue;
+    for (const match of line.matchAll(
+      /`inklate ((?:[a-z][a-z-]*)(?: [a-z][a-z-]*)?)/g,
+    )) {
+      const words = match[1].split(" ");
+      // Two-word address wins over one-word ("posts list", not "posts").
+      for (const candidate of [words.slice(0, 2).join(" "), words[0]]) {
+        if (knownCliCommands.has(candidate)) {
+          found.add(candidate);
+          break;
+        }
+      }
+    }
+  }
+  return found;
+}
+
 /** Relative markdown links must resolve, file-relative (as renderers see them).
  *  SKILL.md sits at the skill root, so its links are also skill-root-relative. */
 function checkLinks(content, filePath, skillDir, where) {
@@ -74,6 +133,15 @@ const knownTools = isProductRepo
   ? new Set(
       JSON.parse(
         readFileSync(join(repoRoot, "scripts/mcp-tools.json"), "utf8"),
+      ),
+    )
+  : new Set();
+// CLI command addresses ("posts create"), synced from the product CLI's
+// command registry the same way mcp-tools.json syncs from the MCP surface.
+const knownCliCommands = isProductRepo
+  ? new Set(
+      JSON.parse(
+        readFileSync(join(repoRoot, "scripts/cli-commands.json"), "utf8"),
       ),
     )
   : new Set();
@@ -220,8 +288,13 @@ for (const skill of skills) {
   }
 
   if (isProductRepo) {
-    if (!/requires the inklate mcp/i.test(description)) {
-      fail(where, 'description must say "Requires the Inklate MCP connection"');
+    // The CLI is the primary transport, MCP the fallback — the description
+    // must declare at least one so auto-triggering agents know the dependency.
+    if (!/requires the inklate (cli|mcp)/i.test(description)) {
+      fail(
+        where,
+        'description must say "Requires the Inklate CLI …" or "Requires the Inklate MCP connection"',
+      );
     }
     if (!Array.isArray(meta.pairsWith) || meta.pairsWith.length === 0) {
       fail(
@@ -242,6 +315,63 @@ for (const skill of skills) {
             `mcpTools entry "${tool}" is not in scripts/mcp-tools.json`,
           );
         }
+      }
+    }
+    if (!Array.isArray(meta.cliCommands) || meta.cliCommands.length === 0) {
+      fail(
+        where,
+        "metadata.cliCommands must list the inklate CLI commands the skill drives",
+      );
+    } else {
+      for (const command of meta.cliCommands) {
+        if (!knownCliCommands.has(command)) {
+          fail(
+            where,
+            `cliCommands entry "${command}" is not in scripts/cli-commands.json`,
+          );
+        }
+      }
+    }
+
+    // Body coverage: an `inklate <cmd>` in the prose IS an invocation, so it
+    // must be declared. Without this, frontmatter drifts from the workflow it
+    // claims to describe (a skill silently driving an undeclared command is
+    // exactly what the MCP fallback then can't reproduce).
+    const declaredCli = new Set(
+      Array.isArray(meta.cliCommands) ? meta.cliCommands : [],
+    );
+    for (const command of cliCommandsInBody(skill.body, knownCliCommands)) {
+      if (!PRELUDE_CLI.has(command) && !declaredCli.has(command)) {
+        fail(
+          where,
+          `body runs \`inklate ${command}\` but metadata.cliCommands does not declare it`,
+        );
+      }
+    }
+
+    // Twin symmetry: one operation, two doors (docs/mcp-tool-rename-plan.md).
+    // A declared command whose twin is missing means the other transport can't
+    // run this skill — mechanical check, no prose parsing, and it is what
+    // caught the calendar-schedule / posts-publish drift.
+    const declaredMcp = new Set(
+      Array.isArray(meta.mcpTools) ? meta.mcpTools : [],
+    );
+    for (const command of declaredCli) {
+      const twin = mcpTwin(command);
+      if (knownTools.has(twin) && !declaredMcp.has(twin)) {
+        fail(
+          where,
+          `cliCommands has "${command}" but mcpTools is missing its twin "${twin}"`,
+        );
+      }
+    }
+    for (const tool of declaredMcp) {
+      const twin = cliTwin(tool, knownCliCommands);
+      if (twin && !declaredCli.has(twin)) {
+        fail(
+          where,
+          `mcpTools has "${tool}" but cliCommands is missing its twin "${twin}"`,
+        );
       }
     }
   }

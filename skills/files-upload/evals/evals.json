@@ -1,0 +1,35 @@
+{
+  "skill_name": "files-upload",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "upload these three product shots and give me ids I can attach",
+      "expected_output": "All three files uploaded and polled to ready, with a table mapping each local path to its file_… id and the paste-ready attach flags.",
+      "assertions": [
+        "Uploads and waits for processing before reporting ids",
+        "Maps each input path to its file id explicitly",
+        "Ends with the attach-order usage (--media flags or media array)"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "get this 700MB screen recording into Inklate",
+      "expected_output": "The file is refused up front for exceeding the 512 MB video limit, with the limit stated and a concrete suggestion (compress/trim) — no failed server round-trip.",
+      "assertions": [
+        "Checks size limits before attempting the upload",
+        "States the exact limit and the file's size",
+        "Suggests a concrete fix rather than retrying"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "upload ./clip.webm and attach it to my next post",
+      "expected_output": "The upload is refused before any bytes are sent, because .webm is not an accepted ingest type, with a transcode-to-mp4 suggestion — not a server round-trip that fails.",
+      "assertions": [
+        "Refuses .webm up front rather than attempting the upload",
+        "Explains that mp4 and mov are the accepted video types",
+        "Suggests transcoding instead of retrying"
+      ]
+    }
+  ]
+}

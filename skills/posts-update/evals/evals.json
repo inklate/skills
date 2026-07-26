@@ -1,0 +1,37 @@
+{
+  "skill_name": "posts-update",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "change the time on tomorrow's LinkedIn post and fix the typo in the first line",
+      "expected_output": "The post is resolved by ID from the scheduled window, its current content shown, the edit applied with the concurrency guard, re-preflighted, and rescheduled to the restated time — with a receipt of before/after.",
+      "assertions": [
+        "Resolves the post to a real ID rather than assuming which one",
+        "Shows the current content before changing it",
+        "Passes --expected-updated-at from the read",
+        "Re-runs preflight after the content change",
+        "Restates the new time in the organization's timezone"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "edit the post that went out this morning, there's a typo",
+      "expected_output": "A plain statement that published posts are immutable, with the two real alternatives — delete on-platform and republish, or post a follow-up — and no attempted edit.",
+      "assertions": [
+        "States that a published post cannot be edited",
+        "Does not attempt posts_update on a published post",
+        "Offers the correction alternatives that actually exist"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "cancel tomorrow's post",
+      "expected_output": "Unschedule is offered as the reversible reading of \"cancel\" — the post returns to draft with content intact — and a destructive delete only happens if the user asks for it explicitly after the post is named back to them.",
+      "assertions": [
+        "Prefers unschedule over delete when the intent is ambiguous",
+        "Names the specific post before any destructive action",
+        "Does not delete without an explicit confirmation"
+      ]
+    }
+  ]
+}
