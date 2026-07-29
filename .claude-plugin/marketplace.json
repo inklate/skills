@@ -9,7 +9,7 @@
       "name": "inklate-skills",
       "source": "./",
       "description": "Skills that let your agent ship: draft, validate, publish, schedule, edit, reply, and measure real posts through Inklate. Works with the Inklate CLI (npm i -g inklate) or the Inklate MCP connection.",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "author": {
         "name": "Inklate",
         "url": "https://inklate.com"
