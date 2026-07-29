@@ -12,7 +12,7 @@ description: >
   on as many posts as needed.
 license: MIT
 metadata:
-  version: 0.1.0
+  version: 0.1.1
   topics:
     - media
   examplePrompt: "Upload these three product shots and give me ids I can attach"
@@ -55,7 +55,7 @@ Read `social-context.md` (project root, then `.agents/social-context.md`) if pre
 2. Check the files fit before sending: supported types are jpg/jpeg/png/gif/webp (images, ≤25 MB) and mp4/mov (video, ≤512 MB), at most 10 per batch. Oversized or unsupported files are reported up front, not discovered as server errors. **`.webm` is not accepted for upload** — the server can store WebM but refuses it on ingest, because its prober can't extract the duration and dimension facts the per-provider gates need. Tell the user to transcode to mp4 rather than attempting the upload.
 3. Upload with `inklate files upload <paths…>` (bridge: `files_upload` with `paths`). The command waits for processing by default and prints one `file_…` id per file. Pass an `--idempotency-key` when retrying a batch so a rerun replays instead of duplicating.
 4. Verify readiness in the output: `ready` files are attachable; `failed` files carry a machine-readable reason (`too_large`, `unsupported_type`, `content_mismatch`, …) — report the reason verbatim and what would fix it. `inklate files get <id> --url` fetches a signed preview URL when the user wants to eyeball the stored asset.
-5. Hand off: list the file ids in attach order and the exact usage — `--media file_… --media file_…` on `inklate posts create`, or the `media` array on `posts_create`. Channel media rules (counts, required media on Instagram) are the preflight's job; mention them only when the user names the target channels.
+5. Hand off: list the file ids in attach order and the exact usage — `--media file_… --media file_…` on `inklate posts create`, or the `media` array on `posts_create`. Channel media rules (counts, required media on Instagram) are enforced in that create (or `posts validate`) response's per-channel `errors`/`warnings` now, not a separate check — mention them only when the user names the target channels.
 6. For library questions ("what have I uploaded?"), use `inklate files list` (MCP: `files_list`) with its readiness/kind filters, newest first.
 
 ## Quality bar

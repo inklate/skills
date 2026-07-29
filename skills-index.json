@@ -5,8 +5,8 @@
     {
       "slug": "analytics-review",
       "name": "analytics-review",
-      "description": "Run a weekly retro on real numbers: pull the period's posts and their actual metrics from connected channels, say honestly what worked and what didn't, and turn it into three concrete content moves for next week. Covers LinkedIn, X (Twitter), Mastodon, Instagram, Facebook, and Threads — each platform reports different metrics, and gaps are shown as gaps. Use when the user says \"review my week\", \"what worked this week\", \"analytics retro\", or asks \"how did my posts do\". Requires the Inklate CLI (npm i -g inklate) or the Inklate MCP connection. Reads social-context.md when present so recommendations tie back to the user's pillars and goals rather than generic growth advice.",
-      "version": "0.1.0",
+      "description": "Run a weekly retro on real numbers: pull the period's posts and their actual metrics from connected channels, say honestly what worked and what didn't, and turn it into three concrete content moves for next week. Covers LinkedIn, X (Twitter), Instagram, and Facebook today, with Mastodon, Threads, Bluesky, TikTok, and YouTube in platform review — each platform reports different metrics, and gaps are shown as gaps. Use when the user says \"review my week\", \"what worked this week\", \"analytics retro\", or asks \"how did my posts do\". Requires the Inklate CLI (npm i -g inklate) or the Inklate MCP connection. Reads social-context.md when present so recommendations tie back to the user's pillars and goals rather than generic growth advice.",
+      "version": "0.1.1",
       "topics": [
         "analytics",
         "planning"
@@ -34,8 +34,8 @@
     {
       "slug": "calendar-schedule",
       "name": "calendar-schedule",
-      "description": "Turn a content plan — often produced by the social-calendar or social-repurpose skills — into real scheduled placements on the real calendar: parse the plan, map every row to a connected channel, validate each post against live platform rules, propose the full week's schedule, and book it. Covers LinkedIn, X (Twitter), Mastodon, Instagram, Facebook, and Threads. Use when the user says \"schedule my week\", \"schedule this plan\", \"put my calendar on the calendar\", or \"schedule these posts\". Requires the Inklate CLI (npm i -g inklate) or the Inklate MCP connection. Reads social-context.md when present for cadence and voice. The receipt is the week as a table of real scheduled times and post IDs, verified against the queue.",
-      "version": "0.1.0",
+      "description": "Turn a content plan — often produced by the social-calendar or social-repurpose skills — into real scheduled posts on the real calendar: parse the plan, map every row to a connected channel, preview each row's server-side readiness, propose the full week's schedule, and book every row with one call each. Covers LinkedIn, X (Twitter), Instagram, and Facebook today, with Mastodon, Threads, Bluesky, TikTok, and YouTube in platform review. Use when the user says \"schedule my week\", \"schedule this plan\", \"put my calendar on the calendar\", or \"schedule these posts\". Requires the Inklate CLI (npm i -g inklate) or the Inklate MCP connection. Reads social-context.md when present for cadence and voice. The receipt is the week as a table of real scheduled times and post IDs, verified against the queue.",
+      "version": "0.2.0",
       "topics": [
         "planning",
         "publishing"
@@ -49,28 +49,22 @@
       ],
       "mcpTools": [
         "posts_create",
-        "posts_sync_variants",
-        "posts_preflight",
-        "posts_fix",
-        "posts_schedule_placements",
+        "posts_validate",
         "posts_list",
-        "posts_status"
+        "posts_get"
       ],
       "cliCommands": [
         "posts create",
-        "posts sync-variants",
-        "posts preflight",
-        "posts fix",
-        "posts schedule-placements",
+        "posts validate",
         "posts list",
-        "posts status"
+        "posts get"
       ]
     },
     {
       "slug": "files-upload",
       "name": "files-upload",
       "description": "Get images and video into Inklate media storage and ready to attach: upload local files (or reference public URLs), wait for processing, and hand back reusable file ids with their readiness. Covers jpg, jpeg, png, gif, and webp images plus mp4 and mov video. Use when the user says \"upload these images\", \"get this video into Inklate\", \"attach this file to a post\", or asks \"is my media ready\". Requires the Inklate CLI (npm i -g inklate) or the Inklate MCP connection — local files need the CLI or the local `inklate mcp` bridge; a remote MCP connection takes public https URLs instead. Reads social-context.md when present only to name the channels whose media rules matter. Upload once, reference the file id on as many posts as needed.",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "topics": [
         "media"
       ],
@@ -97,8 +91,8 @@
     {
       "slug": "inbox-triage",
       "name": "inbox-triage",
-      "description": "Work the real social inbox: pull the actual comments and mentions Inklate has ingested from connected channels, triage them into buckets (question, praise, objection, lead, spam), and draft on-voice replies ready to paste. Covers LinkedIn, X (Twitter), Mastodon, Instagram, Facebook, and Threads. Use when the user says \"work my inbox\", \"check my mentions\", \"any comments to answer\", or \"who mentioned me\". Requires the Inklate CLI (npm i -g inklate) or the Inklate MCP connection. Reads social-context.md when present so drafted replies match the user's voice and red lines. Leads get flagged prominently — the inbox is where revenue hides. Replies are drafted for the user to send, never sent on their behalf.",
-      "version": "0.1.0",
+      "description": "Work the real social inbox: pull the actual comments and mentions Inklate has ingested from connected channels, triage them into buckets (question, praise, objection, lead, spam), and draft on-voice replies ready to paste. Covers LinkedIn, X (Twitter), Instagram, and Facebook today, with Mastodon, Threads, Bluesky, TikTok, and YouTube in platform review. Use when the user says \"work my inbox\", \"check my mentions\", \"any comments to answer\", or \"who mentioned me\". Requires the Inklate CLI (npm i -g inklate) or the Inklate MCP connection. Reads social-context.md when present so drafted replies match the user's voice and red lines. Leads get flagged prominently — the inbox is where revenue hides. Replies are drafted for the user to send, never sent on their behalf.",
+      "version": "0.1.1",
       "topics": [
         "engagement"
       ],
@@ -120,8 +114,8 @@
     {
       "slug": "inklate-setup",
       "name": "inklate-setup",
-      "description": "Connect the agent to a real Inklate workspace and prove the connection works end to end. Logs in from the terminal (device flow, or an environment key when headless), lists every connected channel across LinkedIn, X (Twitter), Mastodon, Instagram, Facebook, and Threads, and fetches the live capability rules for each one. Use when the user says \"set up Inklate\", \"connect Inklate\", \"verify my Inklate connection\", or asks \"which channels do I have\". Requires the Inklate CLI (npm i -g inklate) or the Inklate MCP connection — this skill is the smoke test that every other Inklate skill assumes has already passed. Reads social-context.md when present and offers to pre-fill its Platforms section from the channels that are actually connected. Run this first, once per workspace.",
-      "version": "0.1.0",
+      "description": "Connect the agent to a real Inklate workspace and prove the connection works end to end. Logs in from the terminal (device flow, or an environment key when headless), lists every connected channel across LinkedIn, X (Twitter), Instagram, and Facebook today (with Mastodon, Threads, Bluesky, TikTok, and YouTube in platform review), and fetches the live capability rules for each one. Use when the user says \"set up Inklate\", \"connect Inklate\", \"verify my Inklate connection\", or asks \"which channels do I have\". Requires the Inklate CLI (npm i -g inklate) or the Inklate MCP connection — this skill is the smoke test that every other Inklate skill assumes has already passed. Reads social-context.md when present and offers to pre-fill its Platforms section from the channels that are actually connected. Run this first, once per workspace.",
+      "version": "0.1.1",
       "topics": [
         "foundation"
       ],
@@ -155,13 +149,13 @@
     {
       "slug": "posts-create",
       "name": "posts-create",
-      "description": "The default Inklate loop: turn an idea or a finished draft into a validated draft post — create it, preflight it against every target channel's live rules, apply the machine-readable fixes, and leave it green and ready to publish or schedule. Covers LinkedIn, X (Twitter), Mastodon, Instagram, Facebook, and Threads. Use when the user says \"draft this on Inklate\", \"create a post\", \"get this ready to publish\", or \"make this pass validation\". Requires the Inklate CLI (npm i -g inklate) or the Inklate MCP connection. Reads social-context.md when present so drafts and fixes stay on-voice. Creates drafts only — publishing and scheduling live in the posts-publish skill and always need an explicit yes.",
-      "version": "0.1.0",
+      "description": "Create a post on Inklate in one call — a draft, a scheduled post, or a publish-now, decided entirely by whether you pass a schedule time — with the server's per-channel validation riding along in the same response instead of a separate check. Covers LinkedIn, X (Twitter), Instagram, and Facebook today, with Mastodon, Threads, Bluesky, TikTok, and YouTube in platform review. Use when the user says \"draft this on Inklate\", \"create a post\", \"get this ready to publish\", or \"post this now\". Requires the Inklate CLI (npm i -g inklate) or the Inklate MCP connection. Reads social-context.md when present so drafts and autofixes stay on-voice. A draft with errors still saves — arming it with a schedule or publish time is the only thing the server refuses, and that refusal never leaves a partial write behind.",
+      "version": "0.2.0",
       "topics": [
         "drafting",
         "checking"
       ],
-      "examplePrompt": "Draft this announcement on Inklate for LinkedIn and X and get it green",
+      "examplePrompt": "Draft this announcement on Inklate for LinkedIn and X and tell me if it's ready",
       "rawUrl": "https://raw.githubusercontent.com/inklate/skills/main/skills/posts-create/SKILL.md",
       "githubUrl": "https://github.com/inklate/skills/blob/main/skills/posts-create/SKILL.md",
       "pairsWith": [
@@ -171,49 +165,20 @@
       ],
       "mcpTools": [
         "posts_create",
-        "posts_preflight",
-        "posts_fix",
-        "files_upload",
-        "posts_status"
+        "posts_update",
+        "files_upload"
       ],
       "cliCommands": [
         "posts create",
-        "posts preflight",
-        "posts fix",
-        "files upload",
-        "posts status"
-      ]
-    },
-    {
-      "slug": "posts-preflight",
-      "name": "posts-preflight",
-      "description": "Run Inklate's real per-channel validation on a draft or post — the same checks that gate actual publishing, not a generic lint. Fetches each channel's live rules, runs the preflight, explains every violation in plain language, applies the auto-fixes with a before/after, and re-runs until green. Covers LinkedIn, X (Twitter), Mastodon, Instagram, Facebook, and Threads. Use when the user says \"preflight this\", \"will this pass\", \"validate against my channels\", or \"fix this post for Instagram\". Requires the Inklate CLI (npm i -g inklate) or the Inklate MCP connection. Reads social-context.md when present so fixes stay on-voice. Ends with a per-channel verdict table — green, fixed-then-green, or blocked with the reason.",
-      "version": "0.1.0",
-      "topics": [
-        "checking"
-      ],
-      "examplePrompt": "Preflight this draft against all my connected channels",
-      "rawUrl": "https://raw.githubusercontent.com/inklate/skills/main/skills/posts-preflight/SKILL.md",
-      "githubUrl": "https://github.com/inklate/skills/blob/main/skills/posts-preflight/SKILL.md",
-      "pairsWith": [
-        "social-check"
-      ],
-      "mcpTools": [
-        "posts_preflight",
-        "posts_fix",
-        "capabilities"
-      ],
-      "cliCommands": [
-        "posts preflight",
-        "posts fix",
-        "capabilities"
+        "posts update",
+        "files upload"
       ]
     },
     {
       "slug": "posts-publish",
       "name": "posts-publish",
-      "description": "Take approved drafts — often written with the social-crosspost, social-post, or social-thread skills — and ship them for real through Inklate: create the post, sync per-channel variants, validate against each platform's live rules, fix what can be fixed, and publish now or schedule for later. Covers LinkedIn, X (Twitter), Mastodon, Instagram, Facebook, and Threads. Use when the user says \"publish this\", \"ship these drafts\", \"post this to LinkedIn now\", or \"schedule this post\". Requires the Inklate CLI (npm i -g inklate) or the Inklate MCP connection. Reads social-context.md when present to keep variants on-voice. Nothing goes out without a green preflight and an explicit yes from the user.",
-      "version": "0.1.0",
+      "description": "Take approved drafts — often written with the social-crosspost, social-post, or social-thread skills — and ship them for real through Inklate in as few calls as the redesigned API needs: one create call with a schedule time for brand-new content, or a dry-run validate followed by publish for a draft that already exists. Covers LinkedIn, X (Twitter), Instagram, and Facebook today, with Mastodon, Threads, Bluesky, TikTok, and YouTube in platform review. Use when the user says \"publish this\", \"ship these drafts\", \"post this to LinkedIn now\", or \"schedule this post\". Requires the Inklate CLI (npm i -g inklate) or the Inklate MCP connection. Reads social-context.md when present to keep per-channel copy on-voice. Nothing goes out without the server's own `ready` verdict and an explicit yes from the user — arming a not-ready post is refused before anything ships, atomically, so a failed schedule or publish never leaves a partial write behind.",
+      "version": "0.2.0",
       "topics": [
         "publishing",
         "cross-posting"
@@ -228,28 +193,24 @@
       ],
       "mcpTools": [
         "posts_create",
-        "posts_sync_variants",
-        "posts_preflight",
-        "posts_fix",
+        "posts_update",
+        "posts_validate",
         "posts_publish",
-        "posts_schedule",
-        "posts_status"
+        "posts_get"
       ],
       "cliCommands": [
         "posts create",
-        "posts sync-variants",
-        "posts preflight",
-        "posts fix",
+        "posts update",
+        "posts validate",
         "posts publish",
-        "posts schedule",
-        "posts status"
+        "posts get"
       ]
     },
     {
       "slug": "posts-update",
       "name": "posts-update",
-      "description": "Change or call off a post that already exists in Inklate: find it, show what it says now, edit the content or targets, re-validate, and re-book — or take it off the calendar and delete it. Covers LinkedIn, X (Twitter), Mastodon, Instagram, Facebook, and Threads. Use when the user says \"edit that scheduled post\", \"change the time\", \"unschedule that\", \"cancel tomorrow's post\", or \"delete that draft\". Requires the Inklate CLI (npm i -g inklate) or the Inklate MCP connection. Reads social-context.md when present so edits stay on-voice. Published posts are immutable and this skill says so rather than pretending; every edit re-runs preflight, and every cancellation is confirmed first.",
-      "version": "0.1.0",
+      "description": "Change or call off a post that already exists in Inklate: find it, show what it says now, edit the content, channels, media, labels, campaign, or the schedule in one call, and let the server re-validate it on the spot — or take it off the calendar and delete it. Covers LinkedIn, X (Twitter), Instagram, and Facebook today, with Mastodon, Threads, Bluesky, TikTok, and YouTube in platform review. Use when the user says \"edit that scheduled post\", \"change the time\", \"unschedule that\", \"cancel tomorrow's post\", or \"delete that draft\". Requires the Inklate CLI (npm i -g inklate) or the Inklate MCP connection. Reads social-context.md when present so edits stay on-voice. Published posts are immutable and this skill says so rather than pretending; every edit's response carries fresh per-channel validation, and every cancellation is confirmed first.",
+      "version": "0.2.0",
       "topics": [
         "editing",
         "publishing"
@@ -264,20 +225,14 @@
         "posts_list",
         "posts_get",
         "posts_update",
-        "posts_unschedule",
-        "posts_schedule",
         "posts_delete",
-        "posts_preflight",
         "search"
       ],
       "cliCommands": [
         "posts list",
         "posts get",
         "posts update",
-        "posts unschedule",
-        "posts schedule",
         "posts delete",
-        "posts preflight",
         "search"
       ]
     }

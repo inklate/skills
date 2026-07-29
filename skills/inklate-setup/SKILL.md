@@ -3,8 +3,9 @@ name: inklate-setup
 description: >
   Connect the agent to a real Inklate workspace and prove the connection works end to end.
   Logs in from the terminal (device flow, or an environment key when headless), lists every
-  connected channel across LinkedIn, X (Twitter), Mastodon, Instagram, Facebook, and Threads,
-  and fetches the live capability rules for each one. Use when the user says "set up Inklate",
+  connected channel across LinkedIn, X (Twitter), Instagram, and Facebook today (with
+  Mastodon, Threads, Bluesky, TikTok, and YouTube in platform review), and fetches the live
+  capability rules for each one. Use when the user says "set up Inklate",
   "connect Inklate", "verify my Inklate connection", or asks "which channels do I have".
   Requires the Inklate CLI (npm i -g inklate) or the Inklate MCP connection — this skill is
   the smoke test that every other Inklate skill assumes has already passed. Reads
@@ -12,7 +13,7 @@ description: >
   channels that are actually connected. Run this first, once per workspace.
 license: MIT
 metadata:
-  version: 0.1.0
+  version: 0.1.1
   topics:
     - foundation
   examplePrompt: "Set up Inklate and show me my connected channels"
@@ -64,7 +65,7 @@ Look for `social-context.md` at the project root, then `.agents/social-context.m
 
 ## Workflow
 
-1. With the organization settled, call `channels_list` (CLI: `inklate channels list`). For each channel record: platform (LinkedIn, X, Mastodon, Instagram, Facebook, Threads), account name/handle, and connection status.
+1. With the organization settled, call `channels_list` (CLI: `inklate channels list`). For each channel record: platform (LinkedIn, X, Instagram, Facebook, Mastodon, Threads, Bluesky, TikTok, YouTube — the last five in platform review), account name/handle, and connection status.
 2. If `channels_list` returns nothing, say so plainly: the connection works but no social accounts are connected yet. Offer to connect one right now — `inklate channels connect <provider>` opens the provider's consent in the browser and picks destinations in the terminal (MCP: `connections_create` → hand the URL to the user → poll `connections_get` → `connections_destinations` → `connections_select`). Otherwise stop after the receipt.
 3. Call `capabilities` **once** (CLI: `inklate capabilities`) — it returns every channel's effective capabilities plus every provider's manifest in one response, so there is no per-channel call to make. Read out of it, per connected channel, the rules that matter day to day:
    - Character limits per post and per thread segment.
@@ -82,7 +83,7 @@ Look for `social-context.md` at the project root, then `.agents/social-context.m
    - Show the exact lines you would add, get an explicit yes, then apply the edit. Additive only: never rewrite, reorder, or delete anything the user wrote by hand.
    - If no `social-context.md` exists, suggest running the `social-context` skill and offer to seed its Platforms section from this inventory when they do.
 7. Confirm the smoke test verdict: transport reachable, N channels live, M channels needing attention.
-8. Close by naming what the workspace is now ready for, one line each, only for skills whose channels are actually healthy: `posts-create` for the default draft → preflight → fix loop, `posts-publish` for shipping a green draft, `calendar-schedule` for booking a whole plan, `posts-preflight` for validation on its own, `posts-update` for editing or cancelling what is already queued, `files-upload` for getting media in first, `inbox-triage` for engagement, `analytics-review` for retros.
+8. Close by naming what the workspace is now ready for, one line each, only for skills whose channels are actually healthy: `posts-create` for a validated draft in one call, `posts-publish` for shipping or scheduling it, `calendar-schedule` for booking a whole plan, `posts-update` for editing or cancelling what is already queued, `files-upload` for getting media in first, `inbox-triage` for engagement, `analytics-review` for retros.
 
 ## Quality bar
 

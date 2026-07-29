@@ -3,16 +3,16 @@ name: analytics-review
 description: >
   Run a weekly retro on real numbers: pull the period's posts and their actual metrics
   from connected channels, say honestly what worked and what didn't, and turn it into
-  three concrete content moves for next week. Covers LinkedIn, X (Twitter), Mastodon,
-  Instagram, Facebook, and Threads — each platform reports different metrics, and gaps
-  are shown as gaps.
+  three concrete content moves for next week. Covers LinkedIn, X (Twitter), Instagram,
+  and Facebook today, with Mastodon, Threads, Bluesky, TikTok, and YouTube in platform
+  review — each platform reports different metrics, and gaps are shown as gaps.
   Use when the user says "review my week", "what worked this week", "analytics retro",
   or asks "how did my posts do". Requires the Inklate CLI (npm i -g inklate) or the Inklate MCP connection. Reads
   social-context.md when present so recommendations tie back to the user's pillars and
   goals rather than generic growth advice.
 license: MIT
 metadata:
-  version: 0.1.0
+  version: 0.1.1
   topics:
     - analytics
     - planning
@@ -90,4 +90,4 @@ End with the period's metrics table and the three moves:
 
 Below the table: channel-level context (follower delta and reach per channel for the period), the what-worked and what-didn't lists with their numbers, and then **the three moves for next week**, numbered, each with its pillar and its evidence.
 
-Close with the offer to turn the moves into next week's plan via `social-calendar`, or into booked placements via `calendar-schedule` if drafts exist.
+Close with the offer to turn the moves into next week's plan via `social-calendar`, or into booked posts via `calendar-schedule` if drafts exist.

@@ -4,18 +4,18 @@
     {
       "id": 1,
       "prompt": "publish these approved drafts to LinkedIn and X now",
-      "expected_output": "Each draft is created, per-channel variants synced, preflighted, and only published after an explicit yes \u2014 ending with a receipt of post IDs.",
+      "expected_output": "Each draft is validated (its ready verdict read from a fresh posts validate or the create/update response) and only published after an explicit yes — ending with a receipt of post IDs.",
       "assertions": [
-        "Runs preflight before publishing",
+        "Confirms readiness before publishing, either via posts_validate or a response already in hand",
         "Requires an explicit confirmation before anything goes live",
         "Ends with a receipt (post IDs / status), not a vague 'done'",
-        "Does not publish a draft that fails preflight"
+        "Does not publish a draft that is not ready"
       ]
     },
     {
       "id": 2,
       "prompt": "schedule this post for tomorrow at 9am instead",
-      "expected_output": "The post is validated and scheduled for the requested time, with a schedule confirmation (time + post ID) as the receipt.",
+      "expected_output": "The post is armed for the requested time — either via posts create with a schedule, or posts update --scheduled-at on an existing draft — with a schedule confirmation (time + post ID) as the receipt.",
       "assertions": [
         "Schedules rather than publishing immediately",
         "Returns a schedule confirmation with the time and post ID"

@@ -3,8 +3,9 @@ name: inbox-triage
 description: >
   Work the real social inbox: pull the actual comments and mentions Inklate has ingested
   from connected channels, triage them into buckets (question, praise, objection, lead,
-  spam), and draft on-voice replies ready to paste. Covers LinkedIn, X (Twitter), Mastodon,
-  Instagram, Facebook, and Threads.
+  spam), and draft on-voice replies ready to paste. Covers LinkedIn, X (Twitter),
+  Instagram, and Facebook today, with Mastodon, Threads, Bluesky, TikTok, and YouTube in
+  platform review.
   Use when the user says "work my inbox", "check my mentions", "any comments to answer",
   or "who mentioned me". Requires the Inklate CLI (npm i -g inklate) or the Inklate MCP connection. Reads social-context.md when
   present so drafted replies match the user's voice and red lines. Leads get flagged
@@ -12,7 +13,7 @@ description: >
   send, never sent on their behalf.
 license: MIT
 metadata:
-  version: 0.1.0
+  version: 0.1.1
   topics:
     - engagement
   examplePrompt: "Triage my inbox and draft replies to anything that needs one"

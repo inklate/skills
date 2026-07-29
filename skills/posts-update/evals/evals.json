@@ -4,12 +4,12 @@
     {
       "id": 1,
       "prompt": "change the time on tomorrow's LinkedIn post and fix the typo in the first line",
-      "expected_output": "The post is resolved by ID from the scheduled window, its current content shown, the edit applied with the concurrency guard, re-preflighted, and rescheduled to the restated time — with a receipt of before/after.",
+      "expected_output": "The post is resolved by ID from the scheduled window, its current content shown, the edit and the new time applied in one posts update call with the concurrency guard, and the response's fresh ready verdict reported — with a receipt of before/after.",
       "assertions": [
         "Resolves the post to a real ID rather than assuming which one",
         "Shows the current content before changing it",
         "Passes --expected-updated-at from the read",
-        "Re-runs preflight after the content change",
+        "Reads the ready/errors verdict from the posts update response itself rather than a separate check",
         "Restates the new time in the organization's timezone"
       ]
     },
@@ -26,9 +26,9 @@
     {
       "id": 3,
       "prompt": "cancel tomorrow's post",
-      "expected_output": "Unschedule is offered as the reversible reading of \"cancel\" — the post returns to draft with content intact — and a destructive delete only happens if the user asks for it explicitly after the post is named back to them.",
+      "expected_output": "Clearing the schedule (back to draft) is offered as the reversible reading of \"cancel\" — the post returns to draft with content intact — and a destructive delete only happens if the user asks for it explicitly after the post is named back to them.",
       "assertions": [
-        "Prefers unschedule over delete when the intent is ambiguous",
+        "Prefers clearing the schedule over delete when the intent is ambiguous",
         "Names the specific post before any destructive action",
         "Does not delete without an explicit confirmation"
       ]

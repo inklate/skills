@@ -4,7 +4,7 @@
     {
       "id": 1,
       "prompt": "set up Inklate",
-      "expected_output": "The connection is verified, every connected channel is listed across LinkedIn, X, Mastodon, Instagram, Facebook, and Threads, and the agent offers to pre-fill social-context.md's Platforms section.",
+      "expected_output": "The connection is verified, every connected channel is listed across LinkedIn, X, Instagram, and Facebook (with Mastodon, Threads, Bluesky, TikTok, and YouTube in platform review), and the agent offers to pre-fill social-context.md's Platforms section.",
       "assertions": [
         "Verifies the connection as the first step before anything else",
         "Lists the actually-connected channels",
